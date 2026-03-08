@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartpantry.ai/schemas/weekly-waste-insight-v1.json",
+  "title": "WeeklyWasteInsightResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "weekStartDate",
+    "weekEndDate",
+    "totalWasteCost",
+    "wasteRatePercentage",
+    "mostWastedItems",
+    "categoryWasteBreakdown",
+    "behavioralInsights",
+    "suggestedAdjustments",
+    "pantryHealthScore",
+    "summaryMessage"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "weekly-waste-insight.v1"
+    },
+    "weekStartDate": { "type": "string", "format": "date" },
+    "weekEndDate": { "type": "string", "format": "date" },
+    "totalWasteCost": { "type": "number", "minimum": 0 },
+    "wasteRatePercentage": { "type": "number", "minimum": 0, "maximum": 100 },
+    "mostWastedItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "timesWasted",
+          "estimatedCostLost",
+          "averageDaysUntilExpired"
+        ],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "timesWasted": { "type": "integer", "minimum": 0 },
+          "estimatedCostLost": { "type": "number", "minimum": 0 },
+          "averageDaysUntilExpired": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "categoryWasteBreakdown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "estimatedCostLost", "wastedCount"],
+        "properties": {
+          "category": { "type": "string", "minLength": 1 },
+          "estimatedCostLost": { "type": "number", "minimum": 0 },
+          "wastedCount": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "behavioralInsights": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "suggestedAdjustments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "itemName",
+          "recommendedQuantityChangePercentage",
+          "reasoning"
+        ],
+        "properties": {
+          "itemName": { "type": "string", "minLength": 1 },
+          "recommendedQuantityChangePercentage": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "reasoning": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "pantryHealthScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "summaryMessage": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartpantry.ai/schemas/recipe-generation-substitutions-v1.json",
+  "title": "RecipeGenerationResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "recipes"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "recipe-generation-substitutions.v1"
+    },
+    "recipes": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "description",
+          "servings",
+          "totalTimeMinutes",
+          "expiringItemsUsedCount",
+          "expiringUtilizationScore",
+          "ingredients",
+          "substitutionsApplied",
+          "missingIngredients",
+          "instructions",
+          "estimatedCostSavings"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "servings": { "type": "integer", "minimum": 1 },
+          "totalTimeMinutes": { "type": "integer", "minimum": 1 },
+          "expiringItemsUsedCount": { "type": "integer", "minimum": 0 },
+          "expiringUtilizationScore": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "ingredients": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "quantity",
+                "unit",
+                "fromPantry",
+                "expirationUrgencyScore"
+              ],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "quantity": { "type": "number", "minimum": 0 },
+                "unit": { "type": "string", "minLength": 1 },
+                "fromPantry": { "type": "boolean" },
+                "expirationUrgencyScore": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "substitutionsApplied": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "originalIngredient",
+                "substitutedWith",
+                "substitutionReason",
+                "pantryAvailable"
+              ],
+              "properties": {
+                "originalIngredient": { "type": "string", "minLength": 1 },
+                "substitutedWith": { "type": "string", "minLength": 1 },
+                "substitutionReason": { "type": "string", "minLength": 1 },
+                "pantryAvailable": { "type": "boolean" }
+              }
+            }
+          },
+          "missingIngredients": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "instructions": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "estimatedCostSavings": {
+            "type": ["number", "null"],
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}
